@@ -1,0 +1,430 @@
+{
+  "name": "Waving Flag Headline",
+  "slug": "waving-flag-headline",
+  "version": 1,
+  "description": "Your headline printed on a slow-waving cloth flag. The fabric ripples in 3D with soft cinematic lighting; the cursor pushes the cloth like a gust of wind.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "flag",
+    "cloth",
+    "fabric",
+    "three",
+    "vertex-displacement",
+    "gerstner",
+    "headline",
+    "premium"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "poster": "/images/heroes/waving-flag-headline.png",
+  "install": {
+    "package": "@crazygl/hero-waving-flag-headline"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1200,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsTransparency": true,
+    "supportsImages": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentMode",
+            "label": "Flag content",
+            "type": "select",
+            "default": "text",
+            "options": [
+              {
+                "label": "Text heading",
+                "value": "text"
+              },
+              {
+                "label": "Image / logo",
+                "value": "image"
+              }
+            ],
+            "description": "Print the heading directly on the cloth, or use an image (logo / photo) as the flag print. In image mode the heading is rendered as normal HTML next to the flag."
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "textarea",
+            "default": "CHAMPIONS NEVER REST",
+            "description": "When printing text on the flag: the words drawn on the cloth (bold caps read best). In image mode: the regular HTML heading shown next to the flag. Press Enter for a second line."
+          },
+          {
+            "id": "flagImage",
+            "label": "Flag image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/logo1.png",
+            "showWhen": {
+              "contentMode": "image"
+            },
+            "description": "Image printed on the cloth. PNG with transparency works best for logos; the cloth colour shows through transparent pixels."
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Limited season drop \u2014 out Friday.",
+            "description": "Optional supporting line shown beside the flag. Leave empty to hide."
+          }
+        ]
+      },
+      {
+        "label": "Call to Action",
+        "fields": [
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "Shop the drop",
+            "description": "Leave empty to hide the CTA."
+          },
+          {
+            "id": "onCTAClick",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          },
+          {
+            "id": "ctaTextColor",
+            "label": "CTA text colour",
+            "type": "color",
+            "default": "#0c0a08"
+          },
+          {
+            "id": "ctaBgColor",
+            "label": "CTA background",
+            "type": "color",
+            "default": "#f5e7a3"
+          }
+        ]
+      },
+      {
+        "label": "Flag",
+        "fields": [
+          {
+            "id": "flagWidth",
+            "label": "Flag width",
+            "type": "slider",
+            "default": 2.25,
+            "min": 1,
+            "max": 6,
+            "step": 0.05,
+            "unit": "world",
+            "description": "World-space width of the flag mesh."
+          },
+          {
+            "id": "flagHeight",
+            "label": "Flag height",
+            "type": "slider",
+            "default": 1.3,
+            "min": 0.5,
+            "max": 5,
+            "step": 0.05,
+            "unit": "world",
+            "description": "World-space height of the flag mesh."
+          },
+          {
+            "id": "attachmentEdge",
+            "label": "Attached edge",
+            "type": "select",
+            "default": "left",
+            "options": [
+              {
+                "label": "Left (hoisted on a pole)",
+                "value": "left"
+              },
+              {
+                "label": "Top (banner)",
+                "value": "top"
+              },
+              {
+                "label": "None (free-floating cloth)",
+                "value": "none"
+              }
+            ],
+            "description": "Which edge is pinned. Left = a flag on a pole; top = a banner hanging; none = a sheet drifting freely."
+          }
+        ]
+      },
+      {
+        "label": "Fabric",
+        "fields": [
+          {
+            "id": "fabricColor",
+            "label": "Fabric colour",
+            "type": "color",
+            "default": "#c8362e",
+            "description": "Base colour of the cloth. Bold reds, blues, yellows read most flag-like."
+          },
+          {
+            "id": "textColor",
+            "label": "Text colour",
+            "type": "color",
+            "default": "#ffffff",
+            "showWhen": {
+              "contentMode": "text"
+            },
+            "description": "Colour of the printed heading on the cloth."
+          },
+          {
+            "id": "materialMode",
+            "label": "Material mode",
+            "type": "select",
+            "default": "fabric",
+            "options": [
+              {
+                "label": "Fabric (matte cloth)",
+                "value": "fabric"
+              },
+              {
+                "label": "Shiny (silk / satin)",
+                "value": "shiny"
+              },
+              {
+                "label": "Reflective (metallic)",
+                "value": "reflective"
+              }
+            ],
+            "description": "Surface finish. Fabric is matte canvas, Shiny is silky satin with sheen, Reflective is a mirror-metal flag that needs an HDRI for believable reflections."
+          },
+          {
+            "id": "fabricRoughness",
+            "label": "Fabric roughness",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "showWhen": {
+              "materialMode": "fabric"
+            },
+            "description": "0 reads as silk; 1 reads as canvas / linen."
+          },
+          {
+            "id": "fabricSheen",
+            "label": "Fabric sheen",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "showWhen": {
+              "materialMode": "fabric"
+            },
+            "description": "How much the fabric picks up grazing-angle highlights."
+          },
+          {
+            "id": "shinyRoughness",
+            "label": "Silk roughness",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 0.7,
+            "step": 0.01,
+            "showWhen": {
+              "materialMode": "shiny"
+            },
+            "description": "Lower values give a wetter, more reflective satin; higher values look like brushed silk."
+          },
+          {
+            "id": "shinyClearcoat",
+            "label": "Satin clearcoat",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "showWhen": {
+              "materialMode": "shiny"
+            },
+            "description": "Glossy lacquer pass over the cloth. Higher = a thin sheet of varnish over the silk."
+          },
+          {
+            "id": "flagHDRI",
+            "label": "Reflection HDRI",
+            "type": "media",
+            "default": "https://crazygl.com/samples/hdri1.jpg",
+            "showWhen": {
+              "materialMode": "reflective"
+            },
+            "description": "Equirectangular (2:1) image used purely for the reflective material's environment reflections."
+          },
+          {
+            "id": "reflectiveRoughness",
+            "label": "Mirror roughness",
+            "type": "slider",
+            "default": 0.15,
+            "min": 0,
+            "max": 0.4,
+            "step": 0.01,
+            "showWhen": {
+              "materialMode": "reflective"
+            },
+            "description": "0 = a perfect mirror; 0.4 = a brushed-metal sheet. Lower values give crisper reflections off the HDRI."
+          },
+          {
+            "id": "envMapStrength",
+            "label": "Reflection strength",
+            "type": "slider",
+            "default": 1.5,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "showWhen": {
+              "materialMode": "reflective"
+            },
+            "description": "How bright the HDRI reflections read on the metal."
+          }
+        ]
+      },
+      {
+        "label": "Wind",
+        "fields": [
+          {
+            "id": "windStrength",
+            "label": "Wind strength",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2,
+            "step": 0.02,
+            "description": "How deep the waves carve into the cloth."
+          },
+          {
+            "id": "windSpeed",
+            "label": "Wind speed",
+            "type": "slider",
+            "default": 5.5,
+            "min": 0,
+            "max": 8,
+            "step": 0.05,
+            "description": "How fast the waves travel across the flag."
+          },
+          {
+            "id": "pointerWindStrength",
+            "label": "Pointer wind strength",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 5,
+            "step": 0.05,
+            "description": "How strongly cursor motion blows the cloth. The flag flutters AWAY from the pole; fast cursor swipes bias the wind in that direction without ever reversing it. Crank to 5 for storm-force gusts; 0 disables pointer wind."
+          }
+        ]
+      },
+      {
+        "label": "Lighting",
+        "fields": [
+          {
+            "id": "keyLightIntensity",
+            "label": "Key light",
+            "type": "slider",
+            "default": 1.55,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "Main directional sun \u2014 drives the shaded folds."
+          },
+          {
+            "id": "fillLightIntensity",
+            "label": "Fill light",
+            "type": "slider",
+            "default": 0.45,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "Cool fill from the opposite side; controls how deep the shadows go."
+          },
+          {
+            "id": "ambientIntensity",
+            "label": "Ambient",
+            "type": "slider",
+            "default": 0.32,
+            "min": 0,
+            "max": 2,
+            "step": 0.05,
+            "description": "Soft sky bounce. Low values give a more cinematic look."
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "When on, the hero's backdrop is transparent so the page colour shows through."
+          },
+          {
+            "id": "bgTop",
+            "label": "Background top",
+            "type": "color",
+            "default": "#1d2640",
+            "showWhen": {
+              "transparentBackground": false
+            }
+          },
+          {
+            "id": "bgBottom",
+            "label": "Background bottom",
+            "type": "color",
+            "default": "#06080f",
+            "showWhen": {
+              "transparentBackground": false
+            }
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inherit",
+            "description": "Font used to draw the heading. In text mode this is the print on the cloth; in image mode it is the HTML heading next to the flag."
+          },
+          {
+            "id": "headingFontWeight",
+            "label": "Heading font weight",
+            "type": "slider",
+            "default": 800,
+            "min": 600,
+            "max": 900,
+            "step": 100,
+            "description": "Weight of the heading."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+crazygl-hero[data-crazygl="waving-flag-headline"] {
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+	}
+
+	crazygl-stage[data-transparent="true"] {
+		background: transparent !important;
+	}
+
+	canvas.crazygl-wfh-canvas {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		background: transparent;
+	}
+
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: flex;
+		/* Subheading + CTA (and the heading in image mode) anchor at the
+		   bottom of the hero — the flag fills the upper space and the copy
+		   sits beneath it. */
+		align-items: flex-end;
+		pointer-events: none;
+	}
+
+	.crazygl-wfh-content {
+		width: 100%;
+		max-width: var(--crazygl-inner-width, 1200px);
+		margin: 0 auto;
+		padding: clamp(24px, 5vw, 56px) clamp(24px, 5vw, 56px) clamp(32px, 6vw, 72px);
+		color: #f7f5ee;
+		pointer-events: auto;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+
+		crazygl-heading {
+			display: block;
+			font-size: clamp(1.8rem, 4.2vw, 3.4rem);
+			line-height: 1.05;
+			letter-spacing: 0.005em;
+			font-weight: 800;
+			text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+			margin-bottom: 0.5em;
+			max-width: 18ch;
+		}
+
+		crazygl-subheading {
+			display: block;
+			font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+			line-height: 1.55;
+			color: rgba(247, 245, 238, 0.84);
+			max-width: 42ch;
+		}
+	}
+
+	/* Screen-reader-only heading used when the canvas already shows the
+	   text printed on the flag, so assistive tech still reads the heading. */
+	.crazygl-wfh-sr-only {
+		position: absolute !important;
+		width: 1px !important;
+		height: 1px !important;
+		padding: 0 !important;
+		margin: -1px !important;
+		overflow: hidden !important;
+		clip: rect(0, 0, 0, 0) !important;
+		white-space: nowrap !important;
+		border: 0 !important;
+	}
+
+	.crazygl-wfh-cta-row {
+		margin-top: 1.4rem;
+		display: flex;
+		gap: 0.75rem;
+		align-items: center;
+	}
+
+	button.crazygl-wfh-cta {
+		appearance: none;
+		border: none;
+		cursor: pointer;
+		font: inherit;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.85em 1.5em;
+		border-radius: 999px;
+		transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+		will-change: transform;
+	}
+
+	button.crazygl-wfh-cta:hover {
+		transform: translateY(-1px);
+		filter: brightness(1.05);
+	}
+
+	button.crazygl-wfh-cta:active {
+		transform: translateY(0);
+	}
+}
